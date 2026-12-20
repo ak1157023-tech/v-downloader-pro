@@ -413,7 +413,7 @@ main .sub, main .section-description, main .section-desc, main .title-descriptio
 <aside class="side">
   <div class="brand"><div class="logo"><svg width="38" height="38" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 6.5 25.5 16 8 25.5z" fill="#E6F1FF" stroke="#E6F1FF" stroke-width="3.2" stroke-linejoin="round"/><path d="M13.2 12.2 19 16l-5.8 3.8z" fill="#172A45"/></svg></div>Clipecut</div>
   <div class="nlabel">Menu</div>
-  <nav aria-label="Main"><button data-v="home" class="on"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="nm">Home</span></button><button data-v="talkinghead"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3zM7 2v3M17 2v3"/></svg></span><span class="nm">AI Talking Head</span></button><button data-v="history"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></span><span class="nm">Download History</span></button></nav>
+  <nav aria-label="Main"><button data-v="home" class="on"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="nm">Home</span></button><button data-v="history"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></span><span class="nm">Download History</span></button></nav>
   <div class="sbot">
     <button class="sdots" id="sdots" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="More options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
     <div class="smenu" id="smenu" role="menu" hidden>
@@ -432,7 +432,7 @@ main .sub, main .section-description, main .section-desc, main .title-descriptio
     <a class="tool" href="#text"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V5h16v2M9 20h6M12 5v15"/></svg></span><b>Text</b><i class="go-ar">Open &rarr;</i></a>
     <a class="tool pk" href="#shorts"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><b>Best Shorts AI</b><i class="go-ar">Open &rarr;</i></a>
     <a class="tool" href="#wmremover"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3z"/><path d="M4 4l16 16"/></svg></span><b>Watermark Remover</b><i class="go-ar">Open &rarr;</i></a>
-    <a class="tool pk" href="#talkinghead"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3zM7 2v3M17 2v3"/></svg></span><b>AI Talking Head</b><i class="go-ar">Open &rarr;</i></a>
+    
   </div>
 </section>
 
@@ -652,14 +652,6 @@ main .sub, main .section-description, main .section-desc, main .title-descriptio
     </div>
   </div>
 </section>
-<section id="talkinghead" hidden>
-  <h1>AI <span>Talking Head</span> Builder</h1>
-  <p class="sub">Create animated motion graphics for your talking-head videos without leaving ClipCut.</p>
-  <div class="pg" style="padding:0;overflow:hidden">
-    <iframe title="ClipCut AI Talking Head Builder" src="https://clipcut-mprt.onrender.com/talking-head" loading="lazy" allow="clipboard-read; clipboard-write" style="display:block;width:100%;height:calc(100vh - 180px);min-height:850px;border:0;background:#0d1422"></iframe>
-  </div>
-</section>
-
 <section id="history" hidden>
   <div class="head"><h2>Download History</h2><button class="btn ghost" id="clear">Clear history</button></div>
   <div class="hist" id="hist"></div>
@@ -677,7 +669,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function api(p,o){const r=await fetch(p,o);if(!r.ok){let m="Request failed.";try{m=(await r.json()).error||m}catch{}throw new Error(m)}return r}
 
 /* navigation */
-const SLIDES=["home","downloader","export","clip","text","shorts","wmremover","talkinghead","history"],SLIDE_NAMES={home:"Home",downloader:"URL Downloader",export:"Export",clip:"Clip",text:"Text",shorts:"Best Shorts",wmremover:"Watermark Remover",talkinghead:"AI Talking Head",history:"Download History"};
+const SLIDES=["home","downloader","export","clip","text","shorts","wmremover","history"],SLIDE_NAMES={home:"Home",downloader:"URL Downloader",export:"Export",clip:"Clip",text:"Text",shorts:"Best Shorts",wmremover:"Watermark Remover",history:"Download History"};
 let slideNow=-1;
 function route(){const v=SLIDES.includes(location.hash.slice(1))?location.hash.slice(1):"home",i=SLIDES.indexOf(v),dir=slideNow<0||i===slideNow?"":(i>slideNow?"slide-r":"slide-l");
  SLIDES.forEach(x=>$("#"+x).hidden=x!==v);
